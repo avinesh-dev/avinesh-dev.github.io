@@ -134,7 +134,7 @@ nav a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
   <div class="stats">
     <div><b>2024</b><span>Backend developer at Ellantec since then</span></div>
     <div><b>2</b><span>Products: EATZY and Ellan One / Facility Pro</span></div>
-    <div><b>4</b><span>Clients served: customer app, admin panel, partner app, website</span></div>
+    <div><b>4</b><span>Apps in EATZY: customer, admin panel, driver and vendor</span></div>
     <div><b>Remote</b><span>With a team office in Alangulam, Tenkasi</span></div>
   </div>
 </div></section>
@@ -152,14 +152,37 @@ nav a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
 .chips span{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
 @media(max-width:760px){.work{grid-template-columns:1fr}}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 20px;position:relative;z-index:1}
+.apps div{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:rgba(4,5,13,.5);transition:border-color .25s}
+.apps div:hover{border-color:rgba(255,122,168,.5)}
+.apps b{display:block;font-size:15px;margin-bottom:2px}
+.apps span{color:var(--dim);font-size:13px;line-height:1.4;display:block}
+@media(max-width:420px){.apps{grid-template-columns:1fr}}
+.work.small{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px}
+.work.small .card{padding:22px 26px}
+.work.small .card h3{font-size:clamp(20px,2.4vw,26px);margin:4px 0 8px}
+.work.small .card p{margin:0}
+.work.small .card::after{width:130px;height:130px;right:-44px;top:-44px;opacity:.75}
+@media(max-width:760px){.work.small{grid-template-columns:1fr}}
+.build{display:grid;gap:16px;margin-top:44px}
+.build .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.build .row b{font-family:Unbounded;font-size:14px;font-weight:600;color:var(--ice);min-width:170px}
+.build .chips{position:static}
+@media(max-width:700px){.build .row b{min-width:100%}}
 </style>
 <section id="work"><div class="wrap">
-  <div class="head"><div><span class="k">Selected work</span><h2>Missions launched</h2><p class="lead">I've built and run production products at Ellantec, from the database up to the APIs.</p></div></div>
+  <div class="head"><div><span class="k">Selected work</span><h2>Missions launched</h2><p class="lead">Products and projects I've worked on, and what I build.</p></div></div>
   <div class="work">
     <article class="card" style="--g:radial-gradient(circle at 35% 35%,#ffb3c9,#ff5e8e 40%,#5a1840 75%,transparent 76%)">
       <span class="k">Food delivery</span>
       <h3>EATZY</h3>
-      <p>The backend behind a food-delivery platform, serving four clients from one set of services: the customer app, admin panel, partner app and website.</p>
+      <p>The backend behind a food-delivery platform. One set of services powers four apps and the website:</p>
+      <div class="apps">
+        <div><b>📱 Customer app</b><span>Browse, order and pay</span></div>
+        <div><b>🛠️ Admin panel</b><span>Run and monitor the platform</span></div>
+        <div><b>🛵 Driver app</b><span>Pick up and deliver orders</span></div>
+        <div><b>🏪 Vendor app</b><span>Manage menus and incoming orders</span></div>
+      </div>
       <div class="chips"><span>REST APIs</span><span>Payments</span><span>Messaging</span><span>Background jobs</span></div>
     </article>
     <article class="card" style="--g:radial-gradient(circle at 35% 35%,#d8ecff,#6fa8ff 40%,#1a2f6e 75%,transparent 76%)">
@@ -168,6 +191,28 @@ nav a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
       <p>Backend services for Ellantec's SaaS product line: data models, APIs and the jobs that keep it running in production.</p>
       <div class="chips"><span>Python</span><span>Django</span><span>MySQL</span><span>AWS</span></div>
     </article>
+  </div>
+  <div class="work small">
+    <article class="card" style="--g:radial-gradient(circle at 35% 35%,#c9ffdf,#4fd39a 40%,#0f4a3a 75%,transparent 76%)">
+      <span class="k">Project</span>
+      <h3>FPO</h3>
+      <p>Backend development.</p>
+    </article>
+    <article class="card" style="--g:radial-gradient(circle at 35% 35%,#ffe7b3,#ffb347 40%,#6a3a0f 75%,transparent 76%)">
+      <span class="k">Project</span>
+      <h3>Donation</h3>
+      <p>Backend development.</p>
+    </article>
+    <article class="card" style="--g:radial-gradient(circle at 35% 35%,#e3d4ff,#a982ff 40%,#34206e 75%,transparent 76%)">
+      <span class="k">Project</span>
+      <h3>Parking</h3>
+      <p>Backend development.</p>
+    </article>
+  </div>
+  <div class="build">
+    <div class="row"><b>Automation &amp; AI</b><div class="chips"><span>AI post generation &amp; posting</span><span>Social media marketing automation</span><span>Chatbots</span></div></div>
+    <div class="row"><b>Delivery integrations</b><div class="chips"><span>Uber Eats</span><span>Stuart</span><span>Deliveroo</span><span>DoorDash</span><span>Just Eat</span></div></div>
+    <div class="row"><b>Payments</b><div class="chips"><span>Stripe</span><span>Cashfree</span><span>WebXPay</span></div></div>
   </div>
 </div></section>
 
@@ -253,7 +298,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 {
 /* smooth reveal: content glides up as it scrolls into view */
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)setTimeout(()=>{
-  const els=[...document.querySelectorAll('.stats>div,.head,.card,#experience .two>div>h2,.tl li,#stack h2,.tech,.sub,#contact h2,#contact .lead,.rc')];
+  const els=[...document.querySelectorAll('.stats>div,.head,.card,.build .row,#experience .two>div>h2,.tl li,#stack h2,.tech,.sub,#contact h2,#contact .lead,.rc')];
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);el.classList.add('in');
     setTimeout(()=>{el.classList.remove('rv','in');el.style.transitionDelay=''},1000+parseFloat(el.style.transitionDelay||0)*1000)}),{rootMargin:'0px 0px -8% 0px'});
   els.forEach(el=>{const sib=[...el.parentElement.children].indexOf(el);el.style.transitionDelay=(Math.min(sib,5)*.07)+'s';el.classList.add('rv');io.observe(el)});
